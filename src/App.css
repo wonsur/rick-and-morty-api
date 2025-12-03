@@ -5,6 +5,12 @@
   text-align: center;
 }
 
+.select{
+  color: #00FF40;
+  background-color: #00FF40;
+  width: 300px;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;

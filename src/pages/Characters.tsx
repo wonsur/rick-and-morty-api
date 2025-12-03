@@ -1,4 +1,15 @@
 import { useEffect, useRef, useState } from "react"
+import Button from '@mui/material/Button';
+import Select from '@mui/material/Select';
+import type { FC } from "react";
+import type { SelectChangeEvent } from '@mui/material/Select';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+// import { createTheme } from '@mui/material/styles';
+type Props = {
+    data: Character[]
+}
 
 interface Character {
     id: number,
@@ -21,7 +32,30 @@ interface Character {
     created: string
 }
 
-const Characters = () => {
+// interface Theme {
+//     palette: {
+//     ochre: {    
+//         main: string,
+//         light: string,
+//         dark: string,
+//         contrastText: string
+//     }
+//     }
+// }
+
+// const theme: Theme = createTheme({
+//   palette: {
+//     ochre: {
+//       main: '#E3D026',
+//       light: '#E9DB5D',
+//       dark: '#A29415',
+//       contrastText: '#242105',
+//     },
+//   },
+// });
+
+
+const Characters: FC<Props> = () => {
 const [characters, setCharacters] = useState<Character[]>([])
 const [currentCharacter, setCurrentCharacter] = useState<number>(0);
 const characterSelectRef = useRef<HTMLSelectElement | null>(null);
@@ -56,26 +90,31 @@ const handlePrev = () => {
     setCurrentCharacter(currentCharacter => currentCharacter - 1)
 }
 
-const handleSelect = () => {
- 
-    const value = characterSelectRef.current?.value;
-    console.log(value)
-    setCurrentCharacter(Number(value) - 1)
 
-
-}
+  const handleSelectChange = (event: SelectChangeEvent) => {
+    setCurrentCharacter(Number(event.target.value) - 1);
+  };
 
 
 return (
     <>
-    <button onClick={handlePrev}>previous</button>
-    <button onClick={handleNext}>next</button>
-    <select name="character" id="characterSelect" ref={characterSelectRef}>
+    <Button variant="outlined" onClick={handlePrev}>previous</Button>
+    <Button variant="outlined" onClick={handleNext}>next</Button>
+    <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+    <InputLabel id="demo-simple-select-standard-label">Character</InputLabel>
+    <Select
+    className="select"
+    label="Character"
+    labelId="demo-simple-select-standard-label"
+    name="character"
+    id="characterSelect" 
+    onChange={handleSelectChange}
+    ref={characterSelectRef}>
         {characters.map(element => (
-            <option key={element.id} value={element.id}>{element.id} - {element.name}</option>
-))}
-    </select>
-    <button onClick={handleSelect}>Select</button>
+            <MenuItem key={element.id} value={element.id}>{element.id} - {element.name}</MenuItem>
+        ))}
+    </Select>
+    </FormControl>
         {characters.length > 0 && characters[currentCharacter] && (
             <div key={characters[currentCharacter].id}>
             <img src={characters[currentCharacter].image} />
